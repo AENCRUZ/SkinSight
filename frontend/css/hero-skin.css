@@ -271,12 +271,11 @@
     animation-name: hero-msg-in;
     animation-iteration-count: 1;
   }
-  .hero-msg--bot { flex: 1 1 100%; max-width: none; }
+  .hero-msg--bot { align-self: stretch; max-width: none; }
   .intro-hero .hero-skin-stage { bottom: auto; height: 380px; }
-  .hero-msg--user .hero-msg-cta { max-height: 20px; opacity: 1; margin-top: 6px; }
 }
-/* Phones: keep only the SKINSIGHT greeting; the blue sample messages are hidden */
-@media (max-width: 600px) {
+/* At the stacked breakpoint (<=900px): keep only the SKINSIGHT greeting; the blue sample messages are hidden */
+@media (max-width: 900px) {
   .hero-msg--user { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
