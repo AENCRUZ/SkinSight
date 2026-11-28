@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/hero-skin.css">
 <script src="js/ui.js"></script>
 <script>
   (function () {
@@ -43,27 +44,27 @@
 <main id="main">
 
 <!-- Hero -->
-<section class="home-hero">
+<section class="home-hero" aria-labelledby="hero-title">
   <div class="wrap home-hero-grid">
     <div class="home-hero-copy">
-      <span class="eyebrow">AI-Assisted Skin Health</span>
-      <h1 class="home-title">
-        <span class="home-title-soft">Understand your skin.</span>
-        <span>Prepare for better care.</span>
+      <span class="eyebrow hx-in" style="--d:0">AI-Assisted Skin Health</span>
+      <h1 id="hero-title" class="home-title">
+        <span class="home-title-soft hx-in" style="--d:1">Understand your skin.<i class="hero-orb" aria-hidden="true"></i></span>
+        <span class="home-title-strong hx-in" style="--d:2">Prepare for <em class="home-title-accent">better care.</em></span>
       </h1>
-      <p class="lead">AI-assisted tools that help you document skin concerns, prepare for dermatology consultations, manage skin medications, and find dermatologists.</p>
-      <div class="home-hero-actions">
+      <p class="lead hx-in" style="--d:3">AI-assisted tools that help you document skin concerns, prepare for dermatology consultations, manage skin medications, and find dermatologists.</p>
+      <div class="home-hero-actions hx-in" style="--d:4">
         <a href="ai-assistant-intro.html" class="btn btn-primary btn-lg">Start Skin Assessment <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <a href="clinic-finder.html" class="btn btn-secondary btn-lg">Find a Dermatologist</a>
       </div>
-      <ul class="home-trust">
+      <ul class="home-trust hx-in" style="--d:5">
         <li><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Organizes, never diagnoses</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg>Photo upload is optional</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg>Downloadable summary</li>
       </ul>
     </div>
-    <div class="home-hero-art">
-      <img src="img/hero.svg" alt="" width="560" height="520" fetchpriority="high">
+    <div class="home-hero-art" aria-hidden="true">
+      <div class="hero-skin-stage"><canvas class="hero-skin-canvas" data-hero-skin></canvas></div>
     </div>
   </div>
 </section>
@@ -254,6 +255,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/site.js" defer></script>
+<script src="js/hero-skin.js" defer></script>
 <script src="js/auth.js" defer></script>
 <script src="js/login-gate.js" defer></script>
 </body>

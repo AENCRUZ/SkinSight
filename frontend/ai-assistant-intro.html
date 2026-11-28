@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/hero-anatomy.css">
+<link rel="stylesheet" href="css/hero-skin.css">
 <script src="js/ui.js"></script>
 <script>
   (function () {
@@ -44,21 +46,61 @@
 <section class="intro-hero">
   <div class="wrap intro-grid">
     <div class="intro-copy">
-      <span class="eyebrow">AI Skin Assistant</span>
-      <h1>Let's talk about your skin</h1>
-      <p class="lead">Tell SKINSIGHT about the concern. Describe your symptoms, answer a few questions, and optionally add a photo. We'll organize it all for your dermatologist.</p>
-      <div class="intro-actions">
+      <span class="eyebrow hx-in" style="--d:0">AI Skin Assistant</span>
+      <h1 class="hx-in" style="--d:1">Let's talk about your skin</h1>
+      <p class="lead hx-in" style="--d:2">Tell SKINSIGHT about the concern. Describe your symptoms, answer a few questions, and optionally add a photo. We'll organize it all for your dermatologist.</p>
+      <div class="intro-actions hx-in" style="--d:3">
         <a href="ai-chat.html" class="btn btn-primary">Start conversation <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         <a href="clinic-finder.html" class="btn btn-ghost">Find a dermatologist</a>
       </div>
-      <ul class="intro-points">
+      <ul class="intro-points hx-in" style="--d:4">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Organizes, never diagnoses</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Photos are optional</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Summary you can download</li>
       </ul>
     </div>
     <div class="intro-art">
-      <img src="img/chat-welcome.svg" alt="" width="520" height="440">
+      <div class="hero-skin-stage" aria-hidden="true"><canvas class="hero-skin-canvas" data-hero-skin="blue"></canvas></div>
+
+      <!-- Floating sample messages: hover to preview the assistant's follow-up, click to start with it -->
+      <div class="hero-msgs" data-hero-msgs>
+        <div class="hero-msg hero-msg--bot" style="--i:0" aria-hidden="true">
+          <span class="hero-msg-avatar"><svg class="i"><use href="#i-sparkles"/></svg></span>
+          <span class="hero-msg-body">
+            <span class="hero-msg-name">SKINSIGHT</span>
+            <span class="hero-msg-text" data-hero-reply>Hi! Tell me what you're noticing. I'll organize it for your dermatologist.</span>
+          </span>
+        </div>
+        <p class="visually-hidden" id="hero-msgs-label">Sample messages. Choose one to start a conversation with it.</p>
+        <a class="hero-msg hero-msg--user hero-msg--a" style="--i:1" href="ai-chat.html?prompt=I%20have%20a%20red%2C%20itchy%20rash%20on%20my%20"
+           data-prompt="I have a red, itchy rash on my "
+           data-reply="Got it. Where exactly is the rash, and when did you first notice it?"
+           aria-describedby="hero-msgs-label">
+          <span class="hero-msg-text">I have a red, itchy rash on my arm</span>
+          <span class="hero-msg-cta">Ask this <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+        <a class="hero-msg hero-msg--user hero-msg--b" style="--i:2" href="ai-chat.html?prompt=I%27ve%20noticed%20dry%2C%20flaky%20patches%20on%20my%20"
+           data-prompt="I've noticed dry, flaky patches on my "
+           data-reply="Thanks. How long have the patches been there, and do they itch or crack?"
+           aria-describedby="hero-msgs-label">
+          <span class="hero-msg-text">Dry, flaky patches that won't go away</span>
+          <span class="hero-msg-cta">Ask this <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+        <a class="hero-msg hero-msg--user hero-msg--c" style="--i:3" href="ai-chat.html?prompt=I%27ve%20been%20having%20acne%20breakouts%20on%20my%20"
+           data-prompt="I've been having acne breakouts on my "
+           data-reply="Okay. How often do the breakouts happen, and what are you using on them now?"
+           aria-describedby="hero-msgs-label">
+          <span class="hero-msg-text">Breakouts along my jawline</span>
+          <span class="hero-msg-cta">Ask this <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+        <a class="hero-msg hero-msg--user hero-msg--d" style="--i:4" href="ai-chat.html?prompt=I%20noticed%20a%20mole%20or%20spot%20that%20has%20changed%20on%20my%20"
+           data-prompt="I noticed a mole or spot that has changed on my "
+           data-reply="Noted. When did you notice the change? A photo can help your dermatologist compare."
+           aria-describedby="hero-msgs-label">
+          <span class="hero-msg-text">A mole that has changed shape</span>
+          <span class="hero-msg-cta">Ask this <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -111,6 +153,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/site.js" defer></script>
+<script src="js/hero-skin.js" defer></script>
+<script src="js/hero-messages.js" defer></script>
 <script src="js/auth.js" defer></script>
 <script src="js/login-gate.js" defer></script>
 </body>

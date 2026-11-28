@@ -529,6 +529,17 @@
     textarea.addEventListener("input", autosize);
     if (sendBtn) sendBtn.addEventListener("click", function () { requestAnimationFrame(autosize); });
 
+    // Pre-fill from ?prompt= (sample messages on ai-assistant-intro.html). Only fills the box: nothing is sent.
+    try {
+      var preset = new URLSearchParams(window.location.search).get("prompt");
+      if (preset && !textarea.value) {
+        textarea.value = preset.slice(0, 500);
+        textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        textarea.focus();
+        textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+      }
+    } catch (e) {}
+
     Array.prototype.forEach.call(document.querySelectorAll(".chat-starter"), function (b) {
       b.addEventListener("click", function () {
         textarea.value = b.getAttribute("data-prompt") || b.textContent;

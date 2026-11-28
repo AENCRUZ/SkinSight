@@ -1,0 +1,248 @@
+/* ==========================================================================
+   SKINSIGHT — Hero skin explorer
+   Loaded only by index.html and ai-assistant-intro.html, after the page
+   stylesheet. Every rule is scoped to .sx (the explorer) or to the two hero
+   sections (.home-hero, .intro-hero), so no other section is affected.
+
+   The skin layers float directly on the hero background: no panel, frame or
+   card. The illustration uses natural skin and tissue tones; brand blue and
+   cyan are kept for the interface (probe, rail, leaders, labels, glow).
+
+   Sections
+     1. Typography + layout of the two hero sections
+     2. Explorer (no container)
+     3. Skin block artwork
+     4. Reveals (staggered pop-ins, leaders, labels)
+     5. Probe + rail
+     6. Compact (<=760px), reduced motion
+   ========================================================================== */
+
+/* ---------- 1. The two hero sections ---------- */
+.home-hero .home-hero-grid,
+.intro-hero .intro-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+.home-hero .home-title {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.home-hero .home-title-soft { font-weight: 600; }
+.home-hero .home-hero-art,
+.intro-hero .intro-art { min-width: 0; }
+
+/* "clip" (unlike "hidden") can never be scrolled, not even programmatically or by focus */
+.home-hero, .intro-hero { overflow: clip; }
+.intro-hero { position: relative; }
+.intro-hero .intro-copy h1 {
+  font-size: clamp(2.4rem, 1.45rem + 3.5vw, 3.9rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  margin-bottom: var(--space-4);
+}
+.intro-hero .intro-copy .lead { color: var(--ink-soft); }
+.intro-hero .intro-art { order: 0; }
+
+/* ---------- 2. Explorer ---------- */
+.sx {
+  --q: 0;
+  --vis: 0;
+  --mx: 0;
+  --my: 0;
+  --sx-line: #0077B6;
+  --ex: 0px;
+  --ey: 0px;
+  --es: 1;
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  /* never a scroll container: anything that pokes out is clipped, not scrolled */
+  overflow: clip;
+  overflow-clip-margin: 24px;
+  transform-origin: 50% 50%;
+  transition: transform 0.9s var(--ease);
+}
+/* hover: the whole illustration glides right and grows. The size and offset are measured by
+   the script so it stays inside the hero; it is a transform, so no layout shifts. */
+.sx.is-expanded { transform: translate(var(--ex), var(--ey)) scale(var(--es)); z-index: 4; }
+.sx-canvas {
+  position: relative;
+  aspect-ratio: 640 / 510;
+  opacity: 0;
+  transform: translateY(14px);
+}
+.sx.is-in .sx-canvas { opacity: 1; transform: none; transition: opacity 0.8s ease, transform 0.9s var(--ease); }
+.sx-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sx-aura { opacity: 0.9; }
+
+/* soft contact shadow so the stack reads as floating over the page */
+.sx-ground { fill: rgba(90, 50, 25, 0.16); filter: blur(7px); opacity: calc(0.7 + var(--q) * 0.3); }
+
+/* ---------- 3. Skin block ---------- */
+.sx-block-wrap { transform: translate(calc(var(--mx) * 6px), calc(var(--my) * 3px)); }
+.sx-block {
+  transform-origin: 540px 326px;
+  transform: scale(calc(0.94 + 0.06 * var(--q)));
+  filter: drop-shadow(0 14px 14px rgba(100, 55, 30, 0.28));
+}
+.sx-up { transform: translateY(calc(var(--q) * -120px)); }
+.sx-down { transform: translateY(calc(var(--q) * 120px)); }
+.sx.is-live .sx-bob { animation: sx-bob 6s ease-in-out infinite; }
+.sx.is-live .sx-b2 { animation-duration: 7.4s; animation-delay: -2s; }
+.sx.is-live .sx-b3 { animation-duration: 5.4s; animation-delay: -3.4s; }
+@keyframes sx-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+
+.sx-edge { fill: none; stroke: #fff; stroke-opacity: 0.7; stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; }
+.sx-strata path { fill: none; stroke: #9B5E3C; stroke-opacity: 0.35; stroke-width: 0.7; }
+.sx-fib { fill: none; stroke: #FFF1DA; stroke-opacity: 0.5; stroke-width: 1.7; stroke-linecap: round; }
+.sx-fib.thin { stroke-width: 1; stroke-opacity: 0.35; }
+.sx-fib.dk { stroke: #FFF8EA; stroke-opacity: 1; stroke-width: 2.3; }
+.sx-weave { fill: none; stroke: #FFE6CC; stroke-opacity: 0.4; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.sx-cells circle { fill: #fff; fill-opacity: 0.38; stroke: #B07650; stroke-opacity: 0.55; stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+.sx-pore { fill: #7A4B33; fill-opacity: 0.85; stroke: #FBE4D1; stroke-opacity: 0.8; stroke-width: 0.8; }
+.sx-hair { fill: none; stroke: #5A3A28; stroke-width: 2.6; stroke-linecap: round; }
+.sx-hair.hl { stroke: #946444; stroke-width: 0.9; stroke-opacity: 0.85; }
+.sx-shadow { fill: #6B3F2A; fill-opacity: 0.32; }
+.sx-mouth { fill: #4A2F22; fill-opacity: 0.8; stroke: #E9B9A0; stroke-width: 0.8; }
+.sx-root { fill: #7A5239; }
+.sx-bulb { stroke: #C98A70; stroke-opacity: 0.8; stroke-width: 0.8; }
+.sx-papilla { fill: #B9524A; fill-opacity: 0.8; }
+.sx-duct { fill: none; stroke: #F6DCC9; stroke-width: 2.4; stroke-linecap: round; }
+.sx-coil-o { fill: none; stroke: #8E3F3B; stroke-opacity: 0.5; stroke-width: 7.4; stroke-linecap: round; }
+.sx-coil { fill: none; stroke: #F7CDB9; stroke-width: 4.4; stroke-linecap: round; }
+.sx-adi { fill: #FFF3C2; fill-opacity: 0.4; stroke: #C99A2E; stroke-opacity: 0.6; stroke-width: 1; }
+.sx-adi-hl { fill: none; stroke: #fff; stroke-opacity: 0.7; stroke-width: 1.2; stroke-linecap: round; }
+.sx-art { fill: none; stroke: #C0392B; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.sx-vein { fill: none; stroke: #3F6FB0; stroke-width: 2.8; stroke-linecap: round; }
+.sx-art-c { fill: #C0392B; stroke: #FBD5CF; stroke-width: 1; }
+.sx-vein-c { fill: #3F6FB0; stroke: #CFE0F5; stroke-width: 1; }
+.sx-gap {
+  stroke: #00B4D8; stroke-width: 1.3; stroke-dasharray: 3 5; stroke-opacity: 0.9;
+  transform: scaleY(var(--q)); transform-box: fill-box; transform-origin: 50% 100%;
+}
+
+/* hover: one layer at a time lifts, glows and makes room for itself */
+.sx-hit { fill: #000; fill-opacity: 0; stroke: none; }
+.sx-leaders { pointer-events: none; }
+.sx-hov { transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1), filter 0.35s ease, opacity 0.35s ease; }
+.sx[data-hot] .sx-hov { opacity: 0.82; }
+.sx[data-hot="epi"] .sx-l-epi .sx-hov { transform: translateY(-22px); }
+.sx[data-hot="hypo"] .sx-l-hypo .sx-hov { transform: translateY(22px); }
+.sx[data-hot="derm"] .sx-l-derm .sx-hov { transform: translateY(-4px); }
+.sx[data-hot="derm"] .sx-l-epi .sx-hov { transform: translateY(-16px); transition-delay: 0.06s; }
+.sx[data-hot="derm"] .sx-l-hypo .sx-hov { transform: translateY(16px); transition-delay: 0.12s; }
+.sx[data-hot="epi"] .sx-l-epi .sx-hov,
+.sx[data-hot="derm"] .sx-l-derm .sx-hov,
+.sx[data-hot="hypo"] .sx-l-hypo .sx-hov { opacity: 1; filter: drop-shadow(0 0 7px rgba(0, 180, 216, 0.75)) brightness(1.05); }
+
+/* ---------- 4. Reveals ---------- */
+.sx-rv { opacity: 0; transition: opacity 0.5s var(--ease); }
+.sx-rv.is-on { opacity: 1; }
+.sx-pop { transform: scale(0.5); transform-box: fill-box; transform-origin: 50% 100%; }
+.sx-grow { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; }
+.sx-pop, .sx-grow { transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.sx-pop.is-on, .sx-grow.is-on { transform: none; }
+
+/* leader lines drawn out to their labels */
+.sx-lead path { fill: none; stroke: var(--sx-line); stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.7s var(--ease) 0.1s; }
+.sx-lead.is-on path { stroke-dashoffset: 0; }
+
+/* focus on one structure */
+.sx .sx-part, .sx .sx-lead { transition: opacity 0.35s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease; }
+.sx.has-focus .sx-part.is-on:not(.is-focus),
+.sx.has-focus .sx-part:not(.sx-rv):not(.is-focus),
+.sx.has-focus .sx-lead.is-on:not(.is-focus) { opacity: 0.35; }
+.sx .sx-part.is-focus { filter: drop-shadow(0 0 5px #00B4D8) drop-shadow(0 0 1.5px #fff); }
+.sx .sx-lead.is-focus path { stroke: #03045E; stroke-width: 1.8; }
+
+/* labels */
+.sx-tags { position: absolute; inset: 0; pointer-events: none; }
+.sx-tag {
+  position: absolute;
+  left: calc(436 / 640 * 100%);
+  top: var(--ty);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 3px 11px 3px 9px;
+  border: 1px solid #A9DCEA;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--navy);
+  font: 700 0.76rem/1.1 var(--font-display);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 6px rgba(3, 4, 94, 0.08);
+  visibility: hidden;
+  transform: translate(10px, -50%);
+  transition: opacity 0.45s var(--ease), transform 0.55s var(--ease), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, visibility 0s linear 0.45s;
+}
+.sx-tag.is-on { visibility: visible; transform: translate(0, -50%); transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
+.sx-tag:hover, .sx-tag.is-hot { background: #E6F7FB; border-color: #00B4D8; }
+.sx-tag[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.sx-tag:focus-visible { outline: 3px solid #0077B6; outline-offset: 3px; }
+
+/* ---------- 5. Probe + rail ---------- */
+
+.sx-probe {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 3;
+  width: 60px; height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+  outline: none;
+}
+.sx-probe:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #0077B6; }
+.sx.is-dragging .sx-probe { cursor: grabbing; }
+.sx-probe svg {
+  display: block; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(0, 180, 216, 0.85)) drop-shadow(0 4px 6px rgba(3, 4, 94, 0.25));
+  opacity: 0; transform: scale(0.4);
+}
+.sx.is-in .sx-probe svg { opacity: 1; transform: none; transition: opacity 0.5s ease 0.7s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s; }
+.sx.is-dragging .sx-probe svg { transform: scale(1.12); transition: transform 0.25s var(--ease); }
+.sx-p-halo { fill: rgba(0, 180, 216, 0.16); stroke: rgba(0, 119, 182, 0.55); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+.sx.is-live:not(.is-touched) .sx-p-halo { animation: sx-halo 2.2s ease-in-out infinite; }
+@keyframes sx-halo { 0%, 100% { transform: scale(0.92); opacity: 0.8; } 50% { transform: scale(1.18); opacity: 0.35; } }
+.sx-p-ring { stroke: #0077B6; stroke-width: 1.4; stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; }
+.sx.is-live .sx-p-ring { animation: sx-spin 16s linear infinite; }
+@keyframes sx-spin { to { transform: rotate(360deg); } }
+.sx-p-glyph { fill: none; stroke: #03045E; stroke-width: 2; stroke-linecap: round; }
+.sx-p-tick { fill: none; stroke: #0077B6; stroke-width: 1.6; stroke-linecap: round; }
+.sx-probe:focus-visible, .sx-tag:focus-visible { outline-offset: 3px; }
+
+/* ---------- 6. Responsive ---------- */
+@media (max-width: 1100px) {
+  .sx-tag { font-size: 0.72rem; padding: 3px 9px 3px 8px; gap: 6px; }
+}
+@media (max-width: 900px) {
+  .home-hero .home-hero-grid, .intro-hero .intro-grid { grid-template-columns: 1fr; gap: var(--space-6); }
+  .home-hero .home-hero-art img { max-width: none; }
+  .sx { max-width: 520px; }
+}
+
+/* compact (<=1020px): the label column is hidden and the view is cropped to the skin + rail */
+.sx.is-compact .sx-canvas { aspect-ratio: 450 / 510; opacity: 1; transform: none; max-width: 400px; margin-inline: auto; }
+.sx.is-compact .sx-leaders, .sx.is-compact .sx-tags { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx *, .sx *::before { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .sx-canvas, .sx-probe svg { opacity: 1 !important; transform: none !important; }
+}
+
+.sx.is-compact .sx-aura { r: 140px; }
+
+/* No visible probe: the slider stays in the page only as an invisible keyboard control. */
+.sx-probe { opacity: 0; pointer-events: none; width: 1px; height: 1px; margin: 0; }
+.sx:has(.sx-probe:focus-visible) .sx-canvas { outline: 3px solid #0077B6; outline-offset: 6px; border-radius: 12px; }
