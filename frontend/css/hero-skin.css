@@ -275,6 +275,10 @@
   .intro-hero .hero-skin-stage { bottom: auto; height: 380px; }
   .hero-msg--user .hero-msg-cta { max-height: 20px; opacity: 1; margin-top: 6px; }
 }
+/* Phones: keep only the SKINSIGHT greeting; the blue sample messages are hidden */
+@media (max-width: 600px) {
+  .hero-msg--user { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-msg { animation: none; transition: none; translate: none; }
 }
