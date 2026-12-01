@@ -49,6 +49,46 @@
 
     <div class="verify-strip" role="note"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><details><summary><span><strong>Clinic details aren't independently verified.</strong> Call ahead to confirm.</span> <span class="verify-why">Why?</span></summary><p>Hours, contact details, doctors and services below are from our directory and have not been independently confirmed. Please check with the clinic first.</p></details></div>
 
+    <!-- Shown automatically when this clinic is closed according to its listed hours -->
+    <section class="card card-static after-hours-card" id="afterHoursNotice" aria-labelledby="afterHoursTitle" hidden>
+      <div class="after-hours-header">
+        <div class="after-hours-icon" aria-hidden="true">
+          <svg class="i"><use href="#i-clock"/></svg>
+        </div>
+        <div class="after-hours-heading">
+          <span class="badge badge-closed">Closed now (listed hours)</span>
+          <h2 id="afterHoursTitle">This clinic is currently closed</h2>
+          <p class="after-hours-meta" id="afterHoursMeta"></p>
+        </div>
+      </div>
+
+      <p class="after-hours-lead">
+        Phone calls will likely go unanswered right now. If your concern is not urgent, you can still prepare and send an email or message below so the clinic sees it when they reopen.
+      </p>
+
+      <div class="after-hours-actions">
+        <a href="#contactSection" class="btn btn-primary btn-sm" id="jumpToContactBtn">
+          <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> Prepare Message for Next Opening
+        </a>
+        <a href="clinic-finder.html" class="btn btn-ghost btn-sm">
+          Check Other Clinics
+        </a>
+      </div>
+
+      <div class="after-hours-tips-wrap">
+        <h3 class="after-hours-tips-title">While you wait — general care suggestions</h3>
+        <div class="after-hours-tips-grid" id="afterHoursTipsGrid"></div>
+        <p class="after-hours-disclaimer">
+          These are general comfort and safety steps, not a medical diagnosis or prescription.
+        </p>
+      </div>
+
+      <div class="after-hours-urgent" role="note">
+        <svg class="i" aria-hidden="true" focusable="false"><use href="#i-alert-circle"/></svg>
+        <p id="afterHoursUrgentText"></p>
+      </div>
+    </section>
+
     <!-- Clinic Header & Core Contacts -->
     <div class="card card-static clinic-hero">
       <div class="clinic-hero-top">
@@ -304,11 +344,60 @@
     if (hoursEl) hoursEl.textContent = clinic.hours;
 
     var statusEl = document.getElementById("clinicStatusBadge");
+    var open = window.SkinsightClinics.getOpenStatus(clinic);
     if (statusEl) {
-      var open = window.SkinsightClinics.getOpenStatus(clinic);
       statusEl.className = "badge " + (open.state === "open" ? "badge-open" : open.state === "closed" ? "badge-closed" : "badge-info");
       statusEl.textContent = open.label;
       statusEl.title = "Based on the hours listed in SKINSIGHT's directory, which have not been verified. Please confirm with the clinic.";
+    }
+
+    var afterHoursEl = document.getElementById("afterHoursNotice");
+    if (afterHoursEl) {
+      if (open.state === "closed") {
+        afterHoursEl.hidden = false;
+
+        var metaParts = [];
+        if (clinic.hours) metaParts.push("Listed hours: " + clinic.hours);
+        if (open.nextOpenText) metaParts.push(open.nextOpenText + " (unconfirmed)");
+        var afterHoursMeta = document.getElementById("afterHoursMeta");
+        if (afterHoursMeta) afterHoursMeta.textContent = metaParts.join(" · ");
+
+        var tipsGrid = document.getElementById("afterHoursTipsGrid");
+        if (tipsGrid && window.SkinsightClinics.AFTER_HOURS_TIPS) {
+          tipsGrid.innerHTML = window.SkinsightClinics.AFTER_HOURS_TIPS.map(function (tip) {
+            return '<div class="after-hours-tip">' +
+              '<span class="after-hours-tip-icon" aria-hidden="true"><svg class="i"><use href="#i-' + escapeHtml(tip.icon) + '"/></svg></span>' +
+              '<div><strong>' + escapeHtml(tip.title) + '</strong><p>' + escapeHtml(tip.body) + '</p></div>' +
+            '</div>';
+          }).join("");
+        }
+
+        var urgentTextEl = document.getElementById("afterHoursUrgentText");
+        if (urgentTextEl && window.SkinsightClinics.URGENT_CARE_NOTE) {
+          urgentTextEl.textContent = window.SkinsightClinics.URGENT_CARE_NOTE;
+        }
+
+        var dateInput = document.getElementById("patientDateInput");
+        if (dateInput && open.nextOpenText) {
+          dateInput.placeholder = "e.g. " + open.nextOpenText.replace(/^Opens\s+/i, "Next opening: ");
+        }
+
+        var jumpBtn = document.getElementById("jumpToContactBtn");
+        if (jumpBtn) {
+          jumpBtn.addEventListener("click", function (e) {
+            var contactSection = document.getElementById("contactSection");
+            if (contactSection) {
+              e.preventDefault();
+              contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+              if (dateInput && !dateInput.value) {
+                setTimeout(function () { dateInput.focus({ preventScroll: true }); }, 350);
+              }
+            }
+          });
+        }
+      } else {
+        afterHoursEl.hidden = true;
+      }
     }
 
     var typeEl = document.getElementById("clinicTypeBadge");

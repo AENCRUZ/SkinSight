@@ -1073,3 +1073,208 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .mini-map-viewport-wrap::before, .map-modal-viewport-wrap::before { animation: none; } }
 .mini-google-iframe, .modal-google-iframe { position: relative; z-index: 1; }
 .map-modal-overlay-badge { z-index: 5; }
+
+/* ---------- 9. After-hours notices & while-you-wait tips ---------- */
+.clinic-reopen-hint {
+  margin: calc(-1 * var(--space-1)) 0 var(--space-2);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--warning);
+}
+
+.finder-after-hours-banner {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid #EBD08F;
+  border-left: 4px solid #C98A12;
+  background: var(--amber-soft);
+  color: #5A3B00;
+}
+.finder-after-hours-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.finder-after-hours-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(201, 138, 18, 0.16);
+  color: #8A5A00;
+}
+.finder-after-hours-icon .i { width: 18px; height: 18px; }
+.finder-after-hours-body strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.finder-after-hours-body p {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: inherit;
+  line-height: 1.5;
+}
+.finder-after-hours-urgent {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--danger) !important;
+  font-weight: 600;
+}
+.finder-after-hours-urgent .i { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; }
+.finder-after-hours-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--space-3);
+  padding-left: 48px;
+}
+
+.empty-urgent-note {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+  border: 1px solid #F5C6CB;
+  color: var(--danger) !important;
+  font-size: 0.9rem !important;
+  text-align: left;
+}
+
+.after-hours-card[hidden] { display: none; }
+.after-hours-card {
+  margin-bottom: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid #EBD08F;
+  border-left: 4px solid var(--danger);
+  background: #FFFDF8;
+}
+.after-hours-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.after-hours-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.after-hours-icon .i { width: 20px; height: 20px; }
+.after-hours-heading h2 {
+  margin: 6px 0 4px;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+.after-hours-meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--warning);
+}
+.after-hours-lead {
+  margin: 0 0 var(--space-3);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.after-hours-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--space-4);
+}
+.after-hours-actions .btn { display: inline-flex; align-items: center; gap: 6px; }
+
+.after-hours-tips-wrap {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--sand);
+}
+.after-hours-tips-title {
+  margin: 0 0 var(--space-3);
+  font-size: 1rem;
+  color: var(--navy);
+}
+.after-hours-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+.after-hours-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.after-hours-tip-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--navy);
+}
+.after-hours-tip-icon .i { width: 16px; height: 16px; }
+.after-hours-tip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.after-hours-tip p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.after-hours-disclaimer {
+  margin: var(--space-3) 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.after-hours-urgent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: var(--space-4);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #F5C6CB;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.after-hours-urgent .i { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+.after-hours-urgent p { margin: 0; color: inherit; }
+
+.selfcare-urgent {
+  max-width: 720px;
+  margin-top: 0;
+  margin-bottom: 28px;
+}
+.selfcare-note { margin-bottom: var(--space-4); }
+
+@media (max-width: 640px) {
+  .after-hours-tips-grid { grid-template-columns: 1fr; }
+  .finder-after-hours-actions { padding-left: 0; }
+}

@@ -746,7 +746,61 @@
     var container = document.getElementById("clinicsList");
     if (!container) return;
 
+    var openAnywhereCount = window.SkinsightClinics.DATA.filter(function (c) {
+      return window.SkinsightClinics.getOpenStatus(c).state === "open";
+    }).length;
+
     if (filtered.length === 0) {
+      if (state.filterAvailability === "open") {
+        var urgentNote = window.SkinsightClinics.URGENT_CARE_NOTE || "";
+        var emptyOpenTitle = openAnywhereCount === 0
+          ? "All listed clinics appear closed right now"
+          : "No listed clinics are open " + escapeHtml(filterScopeLabel) + " right now";
+        var emptyOpenDesc = openAnywhereCount === 0
+          ? "Based on listed hours (unverified), all clinics in our directory appear closed at this hour. You can still view a clinic's details to prepare an email or message for its next opening, or check general while-you-wait care tips."
+          : "Based on listed hours (unverified), clinics in this area appear closed right now, though " + openAnywhereCount + " listed clinic" + (openAnywhereCount === 1 ? " is" : "s are") + " still open elsewhere in " + escapeHtml(coverageName) + ".";
+
+        container.innerHTML =
+          '<div class="card card-static empty-clinics-card" role="status">' +
+            '<div class="empty-icon"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></div>' +
+            '<h3>' + emptyOpenTitle + '</h3>' +
+            '<p>' + emptyOpenDesc + '</p>' +
+            (urgentNote ? '<p class="empty-urgent-note"><strong>Urgent symptoms?</strong> ' + escapeHtml(urgentNote) + '</p>' : '') +
+            '<div class="empty-actions">' +
+              (openAnywhereCount > 0
+                ? '<button type="button" id="showOpenAnywhereBtn" class="btn btn-primary btn-sm">Show open clinics in ' + escapeHtml(coverageName) + '</button>'
+                : '<a href="no-clinic-available.html" class="btn btn-primary btn-sm">While-You-Wait Care Guide</a>') +
+              '<button type="button" id="showClosedClinicsBtn" class="btn btn-secondary btn-sm">Show all listed clinics (including closed)</button>' +
+              (openAnywhereCount > 0 ? '<a href="no-clinic-available.html" class="btn btn-ghost btn-sm">While-You-Wait Care Guide</a>' : '') +
+            '</div>' +
+          '</div>';
+
+        var openAnywhereBtn = document.getElementById("showOpenAnywhereBtn");
+        if (openAnywhereBtn) {
+          openAnywhereBtn.addEventListener("click", function () {
+            state.filterDistance = "all";
+            var fDist = document.getElementById("f-distance");
+            if (fDist) fDist.value = "all";
+            saveCurrentLocation();
+            renderClinicsList();
+            showToast("Showing listed clinics open right now in " + coverageName + ".");
+          });
+        }
+
+        var showClosedBtn = document.getElementById("showClosedClinicsBtn");
+        if (showClosedBtn) {
+          showClosedBtn.addEventListener("click", function () {
+            state.filterAvailability = "all";
+            var fAvail = document.getElementById("f-availability");
+            if (fAvail) fAvail.value = "all";
+            saveCurrentLocation();
+            renderClinicsList();
+            showToast("Showing all listed clinics. Open any clinic to prepare an inquiry for tomorrow.");
+          });
+        }
+        return;
+      }
+
       var nearest = sortedClinics.length > 0 ? sortedClinics[0] : null;
       var nearestHint = "";
       if (nearest && nearest.distance != null) {
@@ -798,6 +852,31 @@
       ? "Distances are calculated starting from your actual device location (driving road distance)."
       : "Distances and search radius are measured from " + cleanTargetCity + (hasActualUserGps ? " (also showing distance from your GPS location)." : "."));
 
+    var openInFilteredCount = filtered.filter(function (c) {
+      return window.SkinsightClinics.getOpenStatus(c).state === "open";
+    }).length;
+
+    var afterHoursBannerHtml = "";
+    if (openInFilteredCount === 0) {
+      afterHoursBannerHtml =
+        '<div class="card card-static finder-after-hours-banner" role="note">' +
+          '<div class="finder-after-hours-body">' +
+            '<div class="finder-after-hours-icon" aria-hidden="true"><svg class="i"><use href="#i-clock"/></svg></div>' +
+            '<div>' +
+              '<strong>Listed clinics here appear closed right now</strong>' +
+              '<p>Phone calls likely won\'t be answered at this hour, but you can still select <em>View Details &amp; Contact</em> to prepare an email or message for when they reopen, or review general while-you-wait skin care steps.</p>' +
+              '<p class="finder-after-hours-urgent"><svg class="i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>' + escapeHtml(window.SkinsightClinics.URGENT_CARE_NOTE || "") + '</span></p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="finder-after-hours-actions">' +
+            '<a href="no-clinic-available.html" class="btn btn-secondary btn-xs">While-You-Wait Care Guide</a>' +
+            (openAnywhereCount > 0 && state.filterDistance !== "all"
+              ? '<button type="button" id="bannerShowOpenBtn" class="btn btn-ghost btn-xs">Show ' + openAnywhereCount + ' open clinic' + (openAnywhereCount === 1 ? '' : 's') + ' in ' + escapeHtml(coverageName) + '</button>'
+              : '') +
+          '</div>' +
+        '</div>';
+    }
+
     var html = filtered.map(function (clinic) {
       var openStatus = window.SkinsightClinics.getOpenStatus(clinic);
       var isClosed = openStatus.state === "closed";
@@ -823,6 +902,9 @@
         }
       }
       var metaText = distanceDisplay + " &middot; " + escapeHtml(clinic.city);
+      var reopenHint = (isClosed && openStatus.nextOpenText)
+        ? '<p class="clinic-reopen-hint">' + escapeHtml(openStatus.nextOpenText) + ' (listed hours)</p>'
+        : '';
 
       var statusTitle = "Based on the hours listed in SKINSIGHT's directory, which have not been verified. Please confirm with the clinic.";
       var statusBadge = openStatus.state === "open"
@@ -852,6 +934,7 @@
         '<div class="clinic-card-body">' +
           '<h3>' + escapeHtml(clinic.name) + '</h3>' +
           '<p class="clinic-meta">' + metaText + '</p>' +
+          reopenHint +
           '<div class="clinic-tags">' +
             statusBadge +
             docBadge +
@@ -870,7 +953,22 @@
       '</article>';
     }).join("");
 
-    container.innerHTML = html;
+    container.innerHTML = afterHoursBannerHtml + html;
+
+    var bannerOpenBtn = document.getElementById("bannerShowOpenBtn");
+    if (bannerOpenBtn) {
+      bannerOpenBtn.addEventListener("click", function () {
+        state.filterDistance = "all";
+        state.filterAvailability = "open";
+        var fDist = document.getElementById("f-distance");
+        if (fDist) fDist.value = "all";
+        var fAvail = document.getElementById("f-availability");
+        if (fAvail) fAvail.value = "open";
+        saveCurrentLocation();
+        renderClinicsList();
+        showToast("Showing listed clinics open right now in " + coverageName + ".");
+      });
+    }
 
     Array.prototype.forEach.call(container.querySelectorAll(".btn-show-on-map"), function (btn) {
       btn.addEventListener("click", function () {
