@@ -38,7 +38,7 @@
 /* The wrapper scrolls (and is keyboard-focusable); undo the site-wide mobile rule that makes a bare <table> scroll itself. */
 .legal-table { display: table; overflow: visible; white-space: normal; border-collapse: collapse; width: 100%; min-width: 640px; font-size: var(--text-sm); }
 .legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: var(--space-3); border-bottom: 1px solid var(--border); line-height: 1.55; }
-.legal-table th { background: var(--pale-cyan); color: var(--navy); font-family: var(--font-display); font-weight: 700; }
+.legal-table th { background: var(--pale-cyan); color: var(--navy); font-family: var(--font-display); font-weight: 600; }
 .legal-table tr:last-child td { border-bottom: 0; }
 .legal code { font-size: 0.85em; background: var(--surface-warm); padding: 1px 6px; border-radius: 6px; word-break: break-word; }
 

@@ -791,11 +791,27 @@
   }
 
   var DAY_INDEX = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+  var DAY_NAMES = { 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat", 7: "Sun" };
 
   function to24h(h, m, ap) {
     var hour = parseInt(h, 10) % 12;
     if (/^pm$/i.test(ap)) hour += 12;
     return hour * 60 + parseInt(m, 10);
+  }
+
+  function formatMinutes12h(totalMins) {
+    var h24 = Math.floor(totalMins / 60) % 24;
+    var m = totalMins % 60;
+    var ap = h24 >= 12 ? "PM" : "AM";
+    var h12 = h24 % 12 || 12;
+    var mm = m < 10 ? "0" + m : String(m);
+    return h12 + ":" + mm + " " + ap;
+  }
+
+  function isDayInRange(day, fromDay, toDay) {
+    return fromDay <= toDay
+      ? day >= fromDay && day <= toDay
+      : day >= fromDay || day <= toDay;
   }
 
   /**
@@ -835,19 +851,61 @@
   function getOpenStatus(clinic, now) {
     var hours = clinic && parseHours(clinic.hours);
     var t = manilaNow(now);
-    if (!hours || !t || !t.day) return { state: "unknown", label: "Hours unconfirmed" };
-    var inDays = hours.fromDay <= hours.toDay
-      ? t.day >= hours.fromDay && t.day <= hours.toDay
-      : t.day >= hours.fromDay || t.day <= hours.toDay;
+    if (!hours || !t || !t.day) return { state: "unknown", label: "Hours unconfirmed", nextOpenText: "" };
+    var inDays = isDayInRange(t.day, hours.fromDay, hours.toDay);
     var inTime = t.minutes >= hours.open && t.minutes < hours.close;
-    return inDays && inTime
-      ? { state: "open", label: "Open now (listed hours)" }
-      : { state: "closed", label: "Closed now (listed hours)" };
+    if (inDays && inTime) {
+      return { state: "open", label: "Open now (listed hours)", nextOpenText: "" };
+    }
+
+    var nextOpenText = "";
+    var openTimeLabel = formatMinutes12h(hours.open);
+    if (inDays && t.minutes < hours.open) {
+      nextOpenText = "Opens today at " + openTimeLabel;
+    } else {
+      for (var offset = 1; offset <= 7; offset++) {
+        var candDay = ((t.day - 1 + offset) % 7) + 1;
+        if (isDayInRange(candDay, hours.fromDay, hours.toDay)) {
+          nextOpenText = (offset === 1 ? "Opens tomorrow at " : "Opens " + DAY_NAMES[candDay] + " at ") + openTimeLabel;
+          break;
+        }
+      }
+    }
+
+    return { state: "closed", label: "Closed now (listed hours)", nextOpenText: nextOpenText };
   }
+
+  var AFTER_HOURS_TIPS = [
+    {
+      icon: "ban",
+      title: "Avoid touching or scratching",
+      body: "Try not to scratch, rub, or pick at the affected area so you do not irritate it further."
+    },
+    {
+      icon: "ban",
+      title: "Hold off on new products",
+      body: "Avoid trying new soaps, lotions, creams, or cosmetics on the area until a doctor evaluates it."
+    },
+    {
+      icon: "droplet",
+      title: "Keep the area gently clean",
+      body: "Wash gently with mild soap and lukewarm or cool water, then pat dry with a clean towel."
+    },
+    {
+      icon: "eye",
+      title: "Monitor and note changes",
+      body: "Take note — or a clear photo — of any changes in size, color, warmth, or discomfort for your visit."
+    }
+  ];
+
+  var URGENT_CARE_NOTE =
+    "Seek urgent care at the nearest 24/7 hospital emergency room if you have trouble breathing, swelling of the face or lips, fever, severe pain, or a rapidly spreading rash.";
 
   global.SkinsightClinics = {
     DATA: CLINICS_DATA,
     VERIFICATION_NOTICE: VERIFICATION_NOTICE,
+    AFTER_HOURS_TIPS: AFTER_HOURS_TIPS,
+    URGENT_CARE_NOTE: URGENT_CARE_NOTE,
     COVERAGE: COVERAGE,
     getCoverageAt: getCoverageAt,
     parseHours: parseHours,
