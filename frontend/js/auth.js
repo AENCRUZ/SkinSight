@@ -707,6 +707,21 @@
     window.location.replace("index.html");
   }
 
+  // Account destinations shown to signed-in users, shared by the desktop dropdown and the mobile drawer.
+  var ACCOUNT_LINKS = [
+    { href: "ai-chat.html", icon: "message", label: "Saved consultations" },
+    { href: "medication-tracker.html", icon: "pill", label: "My medications" },
+    { href: "privacy.html", icon: "shield-check", label: "Privacy &amp; data" }
+  ];
+
+  function accountLinksHtml(linkClass) {
+    return ACCOUNT_LINKS.map(function (l) {
+      return '<li><a class="' + linkClass + '" href="' + l.href + '">' +
+        '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-' + l.icon + '"/></svg>' +
+        '<span>' + l.label + '</span></a></li>';
+    }).join("");
+  }
+
   function renderAuthNavbar(userData) {
     var navActions = document.querySelector(".nav-auth-actions");
     var navLinks = document.querySelector(".nav-links");
@@ -759,9 +774,7 @@
         '</div>' +
         '<div class="nav-dropdown-divider"></div>' +
         '<ul class="nav-dropdown-links" aria-label="Your account">' +
-        '<li><a class="nav-dropdown-item" href="ai-chat.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-message"/></svg><span>Saved consultations</span></a></li>' +
-        '<li><a class="nav-dropdown-item" href="medication-tracker.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-pill"/></svg><span>My medications</span></a></li>' +
-        '<li><a class="nav-dropdown-item" href="privacy.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-shield-check"/></svg><span>Privacy &amp; data</span></a></li>' +
+        accountLinksHtml("nav-dropdown-item") +
         '</ul>' +
         '<div class="nav-dropdown-divider"></div>' +
         '<button type="button" class="nav-dropdown-item nav-dropdown-logout" id="btn-supabase-logout">' +
@@ -838,12 +851,13 @@
 
       navLinks.insertBefore(profileLi, navLinks.firstChild);
 
-      // Signed-in shortcut in the mobile menu (the other account destinations are already in the nav).
+      // Signed-in account links in the mobile menu: the same three destinations as the desktop dropdown.
       var existingSaved = navLinks.querySelector(".nav-mobile-saved");
       if (existingSaved) existingSaved.remove();
       var savedLi = document.createElement("li");
       savedLi.className = "nav-mobile-saved";
-      savedLi.innerHTML = '<a href="ai-chat.html">Saved consultations</a>';
+      savedLi.innerHTML = '<ul class="nav-mobile-account-links" aria-label="Your account">' +
+        accountLinksHtml("nav-mobile-account-link") + '</ul>';
       navLinks.insertBefore(savedLi, profileLi.nextSibling);
     }
 

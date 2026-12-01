@@ -222,7 +222,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: all 0.16s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 .view-toggle-btn .i { width: 14px; height: 14px; }
 .view-toggle-btn:hover {
@@ -288,13 +288,7 @@
   background: #0077B6;
   box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.25);
   display: inline-block;
-  animation: pulseDot 2s infinite ease-in-out;
   flex-shrink: 0;
-}
-@keyframes pulseDot {
-  0% { transform: scale(0.9); box-shadow: 0 0 0 2px rgba(0, 119, 182, 0.4); }
-  50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(0, 119, 182, 0.1); }
-  100% { transform: scale(0.9); box-shadow: 0 0 0 2px rgba(0, 119, 182, 0.4); }
 }
 .mini-map-loc-text {
   overflow: hidden;
@@ -357,7 +351,7 @@
   background: #03045E;
   color: #FFFFFF;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 10px;
   white-space: nowrap;
@@ -434,7 +428,7 @@
 }
 .map-clinic-popup .popup-dist {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--teal);
 }
 .map-clinic-popup .popup-title {
@@ -541,10 +535,9 @@ body.modal-open { overflow: hidden; }
 }
 .map-modal-eyebrow {
   font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--blue);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--blue-600);
   margin-bottom: 2px;
 }
 .map-modal-header h2 {
@@ -647,7 +640,7 @@ body.modal-open { overflow: hidden; }
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
   font-family: inherit;
   display: inline-flex;
@@ -837,7 +830,7 @@ body.modal-open { overflow: hidden; }
   margin-top: var(--space-5);
   padding: var(--space-5);
   border: 1px solid #90E0EF;
-  background: linear-gradient(135deg, #FFFFFF 0%, var(--pale-cyan) 100%);
+  background: rgba(202, 240, 248, 0.4);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -988,14 +981,14 @@ body.modal-open { overflow: hidden; }
 .card-title { font-size: 1.15rem; margin-bottom: var(--space-4); }
 .derm-list { display: grid; gap: var(--space-3); }
 .derm-row { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg); }
-.derm-avatar { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--navy); color: var(--white); font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+.derm-avatar { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--navy); color: var(--white); font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; }
 .derm-row strong { color: var(--navy); font-family: var(--font-display); }
 .derm-row p { margin: 0; font-size: var(--text-sm); }
 .derm-row .badge { margin-left: auto; flex-shrink: 0; }
 
 .send-card { margin-bottom: var(--space-5); }
 .send-card .intro { margin-bottom: var(--space-4); }
-.send-option-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--navy); margin: 0 0 6px; }
+.send-option-title { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--navy); margin: 0 0 6px; }
 .send-option .btn { padding-inline: 12px; white-space: nowrap; }
 .sample-note { display: flex; gap: 8px; align-items: flex-start; margin: var(--space-4) 0 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--amber-soft); color: #5A3B00; font-size: var(--text-sm); }
 .sample-note .i { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; }
@@ -1082,13 +1075,14 @@ body.modal-open { overflow: hidden; }
   color: var(--warning);
 }
 
+/* After-hours notices: white surface + thin amber rule, like the other notices after the polish pass */
 .finder-after-hours-banner {
   margin-bottom: var(--space-4);
-  padding: var(--space-4);
-  border: 1px solid #EBD08F;
-  border-left: 4px solid #C98A12;
-  background: var(--amber-soft);
-  color: #5A3B00;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  background: var(--surface);
+  color: var(--ink-soft);
 }
 .finder-after-hours-body {
   display: flex;
@@ -1096,21 +1090,17 @@ body.modal-open { overflow: hidden; }
   gap: var(--space-3);
 }
 .finder-after-hours-icon {
-  width: 36px;
-  height: 36px;
   flex-shrink: 0;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(201, 138, 18, 0.16);
-  color: #8A5A00;
+  padding-top: 2px;
+  color: var(--warning);
 }
-.finder-after-hours-icon .i { width: 18px; height: 18px; }
+.finder-after-hours-icon .i { width: 20px; height: 20px; }
 .finder-after-hours-body strong {
   display: block;
   font-family: var(--font-display);
-  color: var(--ink);
+  font-weight: 600;
+  color: var(--navy);
   margin-bottom: 4px;
 }
 .finder-after-hours-body p {
@@ -1119,6 +1109,8 @@ body.modal-open { overflow: hidden; }
   color: inherit;
   line-height: 1.5;
 }
+/* The finder script wraps the button name in <em>; name it in weight, not italics */
+.finder-after-hours-body em { font-style: normal; font-weight: 600; color: var(--ink); }
 .finder-after-hours-urgent {
   display: flex;
   align-items: flex-start;
@@ -1133,7 +1125,7 @@ body.modal-open { overflow: hidden; }
   flex-wrap: wrap;
   gap: 8px;
   margin-top: var(--space-3);
-  padding-left: 48px;
+  padding-left: 32px;
 }
 
 .empty-urgent-note {
@@ -1150,9 +1142,9 @@ body.modal-open { overflow: hidden; }
 .after-hours-card {
   margin-bottom: var(--space-4);
   padding: var(--space-5);
-  border: 1px solid #EBD08F;
-  border-left: 4px solid var(--danger);
-  background: #FFFDF8;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  background: var(--surface);
 }
 .after-hours-header {
   display: flex;
@@ -1161,17 +1153,12 @@ body.modal-open { overflow: hidden; }
   margin-bottom: var(--space-3);
 }
 .after-hours-icon {
-  width: 42px;
-  height: 42px;
   flex-shrink: 0;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: var(--danger-bg);
-  color: var(--danger);
+  padding-top: 2px;
+  color: var(--warning);
 }
-.after-hours-icon .i { width: 20px; height: 20px; }
+.after-hours-icon .i { width: 22px; height: 22px; }
 .after-hours-heading h2 {
   margin: 6px 0 4px;
   font-size: 1.2rem;
@@ -1199,7 +1186,7 @@ body.modal-open { overflow: hidden; }
 
 .after-hours-tips-wrap {
   padding-top: var(--space-4);
-  border-top: 1px solid var(--sand);
+  border-top: 1px solid var(--border);
 }
 .after-hours-tips-title {
   margin: 0 0 var(--space-3);
@@ -1221,17 +1208,12 @@ body.modal-open { overflow: hidden; }
   background: var(--surface);
 }
 .after-hours-tip-icon {
-  width: 32px;
-  height: 32px;
   flex-shrink: 0;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  background: var(--surface-warm);
-  color: var(--navy);
+  padding-top: 2px;
+  color: var(--blue-600);
 }
-.after-hours-tip-icon .i { width: 16px; height: 16px; }
+.after-hours-tip-icon .i { width: 18px; height: 18px; }
 .after-hours-tip strong {
   display: block;
   font-family: var(--font-display);
